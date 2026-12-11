@@ -1,0 +1,7 @@
+{$N8N_SITE} {
+    reverse_proxy n8n:5678
+}
+
+{$UPTIME_SITE} {
+    reverse_proxy uptime-kuma:3001
+}
