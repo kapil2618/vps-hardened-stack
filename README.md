@@ -23,7 +23,7 @@ This stack eliminates all four failure modes out of the box.
 
 Only **Caddy** touches the public internet. PostgreSQL, Redis, n8n, and Uptime Kuma communicate exclusively over an isolated internal Docker bridge network with zero exposed host ports.
 
-               ```text
+              
                                        [ Public Internet ]
                                                 │
                                        Ports 80 / 443 (TLS)
@@ -56,7 +56,7 @@ Only **Caddy** touches the public internet. PostgreSQL, Redis, n8n, and Uptime K
                │  Encrypted Restic Repository (Local / Cloudflare R2 / Backblaze)   │
                │  Verified weekly via scripts/restore-test.sh into an isolated DB   │
                └────────────────────────────────────────────────────────────────────┘
-               ```
+               
 
 ---
 
