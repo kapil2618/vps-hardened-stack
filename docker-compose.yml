@@ -24,6 +24,12 @@ x-n8n-env: &n8n-env
   OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS: "true"
   GENERIC_TIMEZONE: ${TIMEZONE}
   TZ: ${TIMEZONE}
+  EXECUTIONS_DATA_PRUNE: "true"
+  EXECUTIONS_DATA_MAX_AGE: "168"
+  EXECUTIONS_DATA_PRUNE_MAX_COUNT: "5000"
+  EXECUTIONS_DATA_SAVE_ON_ERROR: "all"
+  EXECUTIONS_DATA_SAVE_ON_SUCCESS: "all"
+  EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "false"
 
 services:
   postgres:
@@ -122,12 +128,9 @@ services:
     mem_limit: 128m
     logging: *default-logging
     ports:
-      # Local test ports (safe on laptops without touching port 80)
-      - "8080:8080"
-      - "8081:8081"
-      # Client VPS production ports (uncomment when deploying with real domains):
-      # - "80:80"
-      # - "443:443"
+      # Local test ports (bound to localhost only)
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8081:8081"
     environment:
       N8N_SITE: ${N8N_SITE}
       UPTIME_SITE: ${UPTIME_SITE}
