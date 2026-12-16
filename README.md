@@ -23,40 +23,40 @@ This stack eliminates all four failure modes out of the box.
 
 Only **Caddy** touches the public internet. PostgreSQL, Redis, n8n, and Uptime Kuma communicate exclusively over an isolated internal Docker bridge network with zero exposed host ports.
 
-```text
-                         [ Public Internet ]
-                                  │
-                         Ports 80 / 443 (TLS)
-                                  ▼
-                    ┌───────────────────────────┐
-                    │     Caddy Reverse Proxy   │
-                    │     (Automatic HTTPS)     │
-                    └─────────────┬─────────────┘
-                                  │
-        ══════════════════════════╪══════════════════════════
-        Internal Docker Network   │   (Zero Public Ports)
-        ══════════════════════════╪══════════════════════════
-                   ┌──────────────┴──────────────┐
-                   ▼                             ▼
-          ┌─────────────────┐           ┌─────────────────┐
-          │   n8n (Main)    │           │   Uptime Kuma   │
-          │ UI & Webhooks   │◄─ /healthz│ Health Monitor  │
-          └────────┬────────┘           └─────────────────┘
-                   │
-         ┌─────────┴─────────┐
-         ▼                   ▼
-┌─────────────────┐ ┌─────────────────┐       ┌──────────────────────┐
-│  PostgreSQL 16  │ │     Redis 7     │◄─────►│      n8n-worker      │
-│  Primary State  │ │   Bull Queue    │       │ Isolated Job Runner  │
-└────────┬────────┘ └─────────────────┘       └──────────────────────┘
-         │
-         │  scripts/backup.sh (pg_dump -Fc + .n8n tar)
-         ▼
-┌────────────────────────────────────────────────────────────────────┐
-│  Encrypted Restic Repository (Local / Cloudflare R2 / Backblaze)   │
-│  Verified weekly via scripts/restore-test.sh into an isolated DB   │
-└────────────────────────────────────────────────────────────────────┘
-```
+               ```text
+                                       [ Public Internet ]
+                                                │
+                                       Ports 80 / 443 (TLS)
+                                                ▼
+                                 ┌───────────────────────────┐
+                                 │     Caddy Reverse Proxy   │
+                                 │     (Automatic HTTPS)     │
+                                 └─────────────┬─────────────┘
+                                                │
+                     ══════════════════════════╪══════════════════════════
+                     Internal Docker Network   │   (Zero Public Ports)
+                     ══════════════════════════╪══════════════════════════
+                                 ┌──────────────┴──────────────┐
+                                 ▼                             ▼
+                        ┌─────────────────┐           ┌─────────────────┐
+                        │   n8n (Main)    │           │   Uptime Kuma   │
+                        │ UI & Webhooks   │◄─ /healthz│ Health Monitor  │
+                        └────────┬────────┘           └─────────────────┘
+                                 │
+                        ┌─────────┴─────────┐
+                        ▼                   ▼
+               ┌─────────────────┐ ┌─────────────────┐       ┌──────────────────────┐
+               │  PostgreSQL 16  │ │     Redis 7     │◄─────►│      n8n-worker      │
+               │  Primary State  │ │   Bull Queue    │       │ Isolated Job Runner  │
+               └────────┬────────┘ └─────────────────┘       └──────────────────────┘
+                        │
+                        │  scripts/backup.sh (pg_dump -Fc + .n8n tar)
+                        ▼
+               ┌────────────────────────────────────────────────────────────────────┐
+               │  Encrypted Restic Repository (Local / Cloudflare R2 / Backblaze)   │
+               │  Verified weekly via scripts/restore-test.sh into an isolated DB   │
+               └────────────────────────────────────────────────────────────────────┘
+               ```
 
 ---
 
