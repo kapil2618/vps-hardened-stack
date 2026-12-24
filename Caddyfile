@@ -1,7 +1,18 @@
+(security) {
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+}
+
 {$N8N_SITE} {
+    import security
     reverse_proxy n8n:5678
 }
 
 {$UPTIME_SITE} {
+    import security
     reverse_proxy uptime-kuma:3001
 }
