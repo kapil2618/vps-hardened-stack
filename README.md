@@ -101,9 +101,13 @@ vps-hardened-stack/
 ├── .env.example             # Local testing & production VPS configuration template
 ├── .gitignore               # Prevents .env secrets and local backups/ from ever committing
 ├── hardening.md             # Fresh Ubuntu 24.04 / Debian 12 VPS hardening checklist
-└── scripts/
+├── scripts/
     ├── backup.sh            # Zero-downtime pg_dump + .n8n archive -> encrypted Restic
     └── restore-test.sh      # Automated restore verification drill into a temporary DB
+└── docs/
+    ├── handoff-runbook.md   # Client handoff checklist & operational runbook
+    ├── intake.md            # Pre-deployment client intake questionnaire
+    └── scope-and-pricing.md # Service scope, deliverables, and pricing guide
 ```
 
 ---
