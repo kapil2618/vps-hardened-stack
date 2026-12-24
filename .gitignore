@@ -1,2 +1,9 @@
 .env
+.env.*
+!.env.example
 backups/
+*.log
+*.sql
+*.dump
+*.bak
+.DS_Store
